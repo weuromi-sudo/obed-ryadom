@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Прототипы · Языковой портал</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f2f5; color: #242331; font: 16px/1.45 system-ui, sans-serif; }
+    header, footer { padding: 18px max(16px, calc((100% - 1040px) / 2)); background: white; }
+    main { width: min(1040px, calc(100% - 32px)); margin: 24px auto; }
+    nav, .links, .grid { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    nav { margin-top: 10px; }
+    a { color: #423977; }
+    section > div, article { background: white; border: 1px solid #c8c7d0; border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+    .grid { align-items: stretch; }
+    .grid > * { flex: 1 1 190px; }
+    .hero { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 240px),1fr)); gap: 20px; align-items: center; }
+    .image { display: grid; place-items: center; min-height: 100px; background: #e7e6ed; border: 1px dashed #aaa8b5; border-radius: 8px; }
+    .button { display: inline-block; padding: 9px 13px; border-radius: 8px; border: 1px solid #6c628b; text-decoration: none; }
+    h1 { font-size: clamp(1.75rem,4vw,2.7rem); }
+    section[hidden] { display: none; }
+    label { display: grid; gap: 5px; }
+    input, select { font: inherit; max-width: 100%; padding: 8px; }
+    .consent { display: flex; align-items: center; }
+  </style>
+</head>
+<body>
+<header>
+  <strong>Прототипы школы «Языковой портал»</strong>
+  <nav aria-label="Экраны прототипа">
+    <a href="#home">Главная</a>
+    <a href="#courses">Курсы</a>
+    <a href="#signup">Бесплатный урок</a>
+  </nav>
+</header>
+<main>
+  <section id="home">
+    <div class="hero">
+      <div><h1>Говори свободно. Думай шире.</h1><p>Четыре языка, обучение в группе или индивидуально.</p><div class="links"><a class="button" href="#signup">Записаться на бесплатный урок</a><a href="#courses">Курсы →</a></div></div>
+      <div class="image">Фотография школы</div>
+    </div>
+    <h2>Преимущества</h2>
+    <div class="grid"><article>Квалифицированные педагоги</article><article>Гибкий график, группы 6–8 человек</article><article>Прозрачная цена и скидки</article></div>
+    <h2>Отзывы</h2>
+    <div><p id="review">«В группе стало проще начать говорить.» — Анна</p><button id="review-back" aria-label="Предыдущий отзыв">←</button> <button id="review-next" aria-label="Следующий отзыв">→</button></div>
+  </section>
+  <section id="courses" hidden>
+    <h1>Курсы</h1>
+    <div class="grid">
+      <article><div class="image">Фото курса</div><h3>Английский</h3><p>Разговорная практика · от 500 ₽</p><a href="#signup">Записаться</a></article>
+      <article><div class="image">Фото курса</div><h3>Китайский</h3><p>Курс с нуля · от 700 ₽</p><a href="#signup">Записаться</a></article>
+      <article><div class="image">Фото курса</div><h3>Итальянский</h3><p>Для путешествий · от 650 ₽</p><a href="#signup">Записаться</a></article>
+      <article><div class="image">Фото курса</div><h3>Испанский</h3><p>Практика речи · от 600 ₽</p><a href="#signup">Записаться</a></article>
+    </div>
+    <div>
+      <h2>Калькулятор</h2>
+      <div class="grid">
+        <label>Курс<select id="course"><option value="0">Английский</option><option value="1">Китайский</option><option value="2">Итальянский</option><option value="3">Испанский</option></select></label>
+        <label>Длительность<select id="duration"><option>60</option><option>45</option><option>90</option></select></label>
+        <label>Занятий<input id="count" type="number" min="8" max="15" value="8"></label>
+        <label>Тариф<select id="plan"><option value="0">Выгодный</option><option value="1">Комфортный</option><option value="2">Усиленный</option></select></label>
+      </div>
+      <p>Примерно за месяц: <output id="total">4 000 ₽</output></p>
+    </div>
+  </section>
+  <section id="signup" hidden>
+    <h1>Запись на бесплатный урок</h1>
+    <div><form>
+      <div class="grid">
+        <label>ФИО<input placeholder="Иванов Иван Иванович" required></label>
+        <label>Телефон<input type="tel" placeholder="+7(900)-123-45-67" required></label>
+        <label>Почта<input type="email" placeholder="name@example.com" required></label>
+        <label>Курс<select required><option>Английский</option><option>Китайский</option><option>Итальянский</option><option>Испанский</option></select></label>
+      </div>
+      <p><label class="consent"><input type="checkbox" required> Согласие на обработку персональных данных</label></p>
+      <button class="button">Записаться</button><p id="result" role="status"></p>
+    </form></div>
+  </section>
+</main>
+<footer><p>Барнаул, учебный пример адреса: ул. Учебная, 1 · +7 (000) 000-00-00 · hello@language-portal.example</p><a href="use-cases.svg">Диаграмма прецедентов</a> · <a href="classes.svg">Диаграмма классов</a></footer>
+<script>
+  function navigate() {
+    const target = location.hash.slice(1) || 'home';
+    document.querySelectorAll('main section').forEach(section => {
+      section.hidden = section.id !== target;
+    });
+  }
+  window.addEventListener('hashchange', navigate);
+  navigate();
+
+  const reviews = ['«В группе стало проще начать говорить.» — Анна', '«Разобрали нужные фразы для поездки.» — Мария', '«Упражнения помогли разобраться с тонами.» — Иван'];
+  let review = 0;
+  function show(step) {
+    review = (review + step + reviews.length) % reviews.length;
+    document.querySelector('#review').textContent = reviews[review];
+  }
+  document.querySelector('#review-back').onclick = () => show(-1);
+  document.querySelector('#review-next').onclick = () => show(1);
+
+  const prices = [[500,550,650],[700,760,820],[650,720,800],[600,700,780]];
+  document.querySelector('#courses').addEventListener('input', () => {
+    const value = id => Number(document.querySelector(id).value);
+    const count = document.querySelector('#count');
+    const total = document.querySelector('#total');
+    total.textContent = count.checkValidity() && count.value ?
+      Math.round(prices[value('#course')][value('#plan')] * value('#duration') * value('#count') / 60).toLocaleString('ru-RU') + ' ₽' : 'Выбери от 8 до 15 занятий';
+  });
+
+  document.querySelector('form').addEventListener('submit', event => {
+    event.preventDefault();
+    document.querySelector('#result').textContent = 'Прототип показывает состояние подтверждения.';
+  });
+</script>
+</body>
+</html>
