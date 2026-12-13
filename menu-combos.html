@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Доставка домашних обедов по Барнаулу по будням с 11:00 до 16:00.">
+  <title>Меню — Комбо — Обед рядом</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container site-nav" aria-label="Основная навигация">
+      <a class="site-name" href="index.html"><img src="assets/logo.png" width="40" height="40" alt="">Обед рядом</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Главная</a></li>
+        <li><a href="menu.html" class="active" aria-current="true">Меню</a></li>
+        <li><a href="delivery.html">Доставка</a></li>
+      </ul>
+      <div class="nav-cart">
+        <span>Барнаул</span>
+        <a class="button" id="cart-link" href="order.html">Корзина</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container page-content">
+    <h1>Меню</h1>
+    <p class="intro">Соберите свой обед из комбо, горячих блюд, супов и салатов.</p>
+    <nav class="categories" aria-label="Категории блюд">
+      <a class="button" href="menu.html">Все блюда</a>
+      <a class="button" href="menu-combos.html" aria-current="page">Комбо</a>
+      <a class="button" href="menu-hot.html">Горячее</a>
+      <a class="button" href="menu-soups.html">Супы</a>
+      <a class="button" href="menu-salads.html">Салаты</a>
+      <a class="button" href="menu-drinks.html">Напитки</a>
+    </nav>
+    <section aria-label="Комбо">
+      <h2 class="visually-hidden">Комбо</h2>
+      <p class="note">1 позиция</p>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <img class="menu-card-photo" src="assets/combo.jpg" alt="" loading="lazy">
+          <div class="menu-card-body">
+            <p class="menu-card-details">Комбо · 650 г</p>
+            <h3>Комбо «Сытный»</h3>
+            <p>Курица с гречкой, борщ и овощной салат</p>
+            <div class="menu-card-bottom">
+              <strong>459 ₽</strong>
+              <a class="button" href="order.html" aria-label="Заказать: Комбо «Сытный»">+</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="two-columns">
+        <div>
+          <a class="site-name" href="index.html"><img src="assets/logo-footer.png" width="40" height="40" alt="">Обед рядом</a>
+          <p>Доставка обедов по Барнаулу</p>
+          <a href="brand.html">Логотип и favicon</a>
+        </div>
+        <div>
+          <p>Готовим и доставляем по будням</p>
+          <p>С 11:00 до 16:00</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
